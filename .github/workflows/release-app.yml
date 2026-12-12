@@ -221,7 +221,7 @@ jobs:
           fi
           echo "Protected release checkout verified: $RELEASE_TAG -> $HEAD_SHA -> package $EXPECTED_VERSION"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         if: steps.signing.outputs.ready == 'true'
         with:
           node-version: 22
@@ -352,7 +352,7 @@ jobs:
 
       - name: Attach artifacts to Release
         if: steps.signing.outputs.ready == 'true'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2
         with:
           tag_name: ${{ needs.resolve-release.outputs.tag }}
           files: AirMCP-${{ needs.resolve-release.outputs.version }}.zip

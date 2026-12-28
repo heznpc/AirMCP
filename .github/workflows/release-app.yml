@@ -352,7 +352,7 @@ jobs:
 
       - name: Attach artifacts to Release
         if: steps.signing.outputs.ready == 'true'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v2
         with:
           tag_name: ${{ needs.resolve-release.outputs.tag }}
           files: AirMCP-${{ needs.resolve-release.outputs.version }}.zip
